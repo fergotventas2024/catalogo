@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "products": {
+      "title": "Products",
+      "description": "Catalog products for wholesale store",
+      "properties": {
+        "id": { "type": "string", "description": "Product ID" },
+        "codigo": { "type": "string", "description": "Product code" },
+        "marca": { "type": "string", "description": "Brand name" },
+        "nombre": { "type": "string", "description": "Product title" },
+        "preciooriginal": { "type": "number", "description": "Original price" },
+        "pmayoreo": { "type": "number", "description": "Wholesale price" },
+        "ppublico": { "type": "number", "description": "Public price" },
+        "imagen": { "type": "string", "description": "Image URL" }
+      },
+      "required": ["id", "marca", "nombre", "pmayoreo", "ppublico"]
+    },
+    "banners": {
+      "title": "Banners",
+      "description": "Promotional banners for home popup modal",
+      "properties": {
+        "id": { "type": "string", "description": "Banner ID" },
+        "imageUrl": { "type": "string", "description": "Image URL or data URL" },
+        "title": { "type": "string", "description": "Optional title" },
+        "subtitle": { "type": "string", "description": "Optional subtitle" },
+        "createdAt": { "type": "number", "description": "Creation timestamp" }
+      },
+      "required": ["id", "imageUrl"]
+    }
+  },
+  "securityRules": {
+    "products": {
+      "read": "true",
+      "write": "true"
+    },
+    "banners": {
+      "read": "true",
+      "write": "true"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 100" fill="#FFE600">
+  <!-- FERGOT main logo text -->
+  <g transform="translate(0, 0)">
+    <!-- F -->
+    <path d="M 10 4 H 74 V 20 H 32 V 32 H 68 V 46 H 32 V 70 H 10 Z" />
+
+    <!-- E -->
+    <path d="M 82 4 H 144 V 20 H 104 V 31 H 136 V 45 H 104 V 54 H 144 V 70 H 82 Z" />
+
+    <!-- R -->
+    <path d="M 152 4 H 208 C 224 4 232 11 232 23 C 232 33 224 39 212 41 L 235 70 H 209 L 190 45 H 174 V 70 H 152 Z M 174 17 V 31 H 202 C 208 31 211 29 211 24 C 211 19 208 17 202 17 Z" />
+
+    <!-- G -->
+    <path d="M 242 37 C 242 14 258 4 288 4 C 314 4 328 14 330 31 H 306 C 304 22 298 17 288 17 C 272 17 264 25 264 37 C 264 49 272 57 288 57 C 298 57 305 51 306 42 H 285 V 31 H 330 V 70 H 312 L 310 61 C 304 66 296 70 287 70 C 260 70 242 57 242 37 Z" />
+
+    <!-- O - Stadium shape -->
+    <path d="M 338 37 C 338 14 354 4 390 4 C 426 4 442 14 442 37 C 442 60 426 70 390 70 C 354 70 338 60 338 37 Z M 418 37 C 418 21 408 17 390 17 C 372 17 362 21 362 37 C 362 53 372 57 390 57 C 408 57 418 53 418 37 Z" />
+
+    <!-- 4-Point Horizontal Star Flare inside O -->
+    <path d="M 390 19 Q 390 37 413 37 Q 390 37 390 55 Q 390 37 367 37 Q 390 37 390 19 Z" fill="#FFE600" />
+
+    <!-- T -->
+    <path d="M 450 4 H 516 V 20 H 494 V 70 H 472 V 20 H 450 Z" />
+
+    <!-- Registered Trademark ® -->
+    <g>
+      <circle cx="525" cy="11" r="6.5" stroke="#FFE600" strokeWidth="1.5" fill="none" />
+      <path d="M 522.5 7.5 H 525 C 526.2 7.5 527 8 527 9 C 527 9.7 526.3 10.1 525.4 10.2 L 527.2 13.8 H 525.6 L 524.1 10.6 H 523.5 V 13.8 H 522.5 Z M 523.5 8.5 V 9.7 H 524.8 C 525.5 9.7 525.9 9.1 525.9 9.1 C 525.9 8.7 525.5 8.5 524.8 8.5 Z" />
+    </g>
+
+    <!-- Subtitle: NDUSTRIA FERRETERA -->
+    <text
+      x="10"
+      y="93"
+      fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      fontWeight="900"
+      fontSize="18"
+      letterSpacing="8.2"
+      fill="#FFE600"
+    >
+      NDUSTRIA FERRETERA
+    </text>
+  </g>
+</svg>

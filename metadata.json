@@ -1,0 +1,6 @@
+{
+  "name": "Catálogo Comercial y Cotizador",
+  "description": "Catálogo interactivo con orden aleatorio, filtro por marcas por letra del abecedario, gestión Super Admin por Excel y envío de cotizaciones por WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
