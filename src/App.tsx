@@ -46,6 +46,19 @@ export default function App() {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [isBannerModalOpen, setIsBannerModalOpen] = useState<boolean>(true);
 
+  // Forced Price Mode state from URL query param (e.g. ?precio=mayoreo or ?precio=publico)
+  const [forcedPriceType, setForcedPriceType] = useState<PriceType | 'both'>('both');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get('precio') || params.get('price') || params.get('tipo');
+    if (p === 'mayoreo') {
+      setForcedPriceType('mayoreo');
+    } else if (p === 'publico') {
+      setForcedPriceType('publico');
+    }
+  }, []);
+
   // Modals state
   const [isAdminOpen, setIsAdminOpen] = useState<boolean>(false);
   const [detailProduct, setDetailProduct] = useState<Product | null>(null);
@@ -294,6 +307,7 @@ export default function App() {
         onOpenBanners={() => setIsBannerModalOpen(true)}
         onShuffleProducts={handleShuffleProducts}
         isRandomMode={!selectedBrand && !selectedLetter && !searchQuery}
+        forcedPriceType={forcedPriceType}
       />
 
       {/* Alphabet Navigation Bar (REQUIREMENT: "El catálogo tendrá en la parte superiror las letras del abecedario...") */}
@@ -408,6 +422,7 @@ export default function App() {
                   product={product}
                   onAddToCart={handleAddToCart}
                   onViewDetails={(p) => setDetailProduct(p)}
+                  forcedPriceType={forcedPriceType}
                 />
               ))}
             </div>
@@ -479,6 +494,7 @@ export default function App() {
         product={detailProduct}
         onClose={() => setDetailProduct(null)}
         onAddToCart={handleAddToCart}
+        forcedPriceType={forcedPriceType}
       />
 
       <BannerModal

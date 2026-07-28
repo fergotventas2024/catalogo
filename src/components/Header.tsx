@@ -1,6 +1,7 @@
 import React from 'react';
-import { ShoppingBag, ShieldAlert, Image as ImageIcon } from 'lucide-react';
+import { ShoppingBag, ShieldAlert, Image as ImageIcon, Tag } from 'lucide-react';
 import { FergotLogo } from './FergotLogo';
+import { PriceType } from '../types';
 
 interface HeaderProps {
   cartItemCount: number;
@@ -9,6 +10,7 @@ interface HeaderProps {
   onOpenBanners?: () => void;
   onShuffleProducts?: () => void;
   isRandomMode?: boolean;
+  forcedPriceType?: PriceType | 'both';
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -16,13 +18,28 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCart,
   onOpenAdmin,
   onOpenBanners,
+  forcedPriceType = 'both',
 }) => {
   return (
     <header className="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white shadow-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Brand Logo */}
-        <div className="flex items-center">
+        {/* Brand Logo & Mode Badge */}
+        <div className="flex items-center space-x-3">
           <FergotLogo height={48} />
+
+          {forcedPriceType === 'mayoreo' && (
+            <div className="hidden md:flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-black uppercase tracking-wider">
+              <Tag className="w-3.5 h-3.5" />
+              <span>Precios Mayoreo</span>
+            </div>
+          )}
+
+          {forcedPriceType === 'publico' && (
+            <div className="hidden md:flex items-center space-x-1.5 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-300 text-xs font-black uppercase tracking-wider">
+              <Tag className="w-3.5 h-3.5" />
+              <span>Precios Público</span>
+            </div>
+          )}
         </div>
 
         {/* Actions Group */}

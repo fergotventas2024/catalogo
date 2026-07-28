@@ -6,21 +6,32 @@ interface ProductDetailModalProps {
   product: Product | null;
   onClose: () => void;
   onAddToCart: (product: Product, quantity: number, priceType: PriceType) => void;
+  forcedPriceType?: PriceType | 'both';
 }
 
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   product,
   onClose,
   onAddToCart,
+  forcedPriceType = 'both',
 }) => {
   const [quantity, setQuantity] = useState<number>(1);
-  const [selectedPriceType, setSelectedPriceType] = useState<PriceType>('mayoreo');
+  const [selectedPriceType, setSelectedPriceType] = useState<PriceType>(
+    forcedPriceType === 'publico' ? 'publico' : 'mayoreo'
+  );
   const [isAdded, setIsAdded] = useState<boolean>(false);
 
   if (!product) return null;
 
+  const effectivePriceType: PriceType =
+    forcedPriceType === 'mayoreo'
+      ? 'mayoreo'
+      : forcedPriceType === 'publico'
+      ? 'publico'
+      : selectedPriceType;
+
   const handleAdd = () => {
-    onAddToCart(product, quantity, selectedPriceType);
+    onAddToCart(product, quantity, effectivePriceType);
     setIsAdded(true);
     setTimeout(() => {
       setIsAdded(false);
@@ -77,35 +88,55 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
             {/* Price Box */}
             <div className="mt-4 bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div
-                  onClick={() => setSelectedPriceType('mayoreo')}
-                  className={`p-2.5 rounded-xl cursor-pointer border transition-all ${
-                    selectedPriceType === 'mayoreo'
-                      ? 'bg-amber-400/20 border-amber-400/50 text-amber-300 ring-1 ring-amber-400'
-                      : 'bg-slate-900 border-slate-800 text-slate-400'
-                  }`}
-                >
-                  <div className="text-[10px] font-bold uppercase">P. Mayoreo</div>
-                  <div className="text-base font-extrabold text-amber-400 font-mono mt-0.5">
+              {forcedPriceType === 'mayoreo' ? (
+                <div className="p-3 rounded-xl bg-amber-400/20 border border-amber-400/50 text-amber-300">
+                  <div className="text-[11px] font-black uppercase text-amber-400">
+                    Precio de Mayoreo
+                  </div>
+                  <div className="text-xl font-black text-amber-300 font-mono mt-1">
                     ${mayoreoPrice.toLocaleString('es-MX')}
                   </div>
                 </div>
-
-                <div
-                  onClick={() => setSelectedPriceType('publico')}
-                  className={`p-2.5 rounded-xl cursor-pointer border transition-all ${
-                    selectedPriceType === 'publico'
-                      ? 'bg-yellow-500/20 border-yellow-500/50 text-yellow-300 ring-1 ring-yellow-500'
-                      : 'bg-slate-900 border-slate-800 text-slate-400'
-                  }`}
-                >
-                  <div className="text-[10px] font-bold uppercase">P. Público</div>
-                  <div className="text-base font-extrabold text-yellow-300 font-mono mt-0.5">
+              ) : forcedPriceType === 'publico' ? (
+                <div className="p-3 rounded-xl bg-yellow-500/20 border border-yellow-500/50 text-yellow-300">
+                  <div className="text-[11px] font-black uppercase text-yellow-400">
+                    Precio al Público
+                  </div>
+                  <div className="text-xl font-black text-yellow-300 font-mono mt-1">
                     ${publicoPrice.toLocaleString('es-MX')}
                   </div>
                 </div>
-              </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div
+                    onClick={() => setSelectedPriceType('mayoreo')}
+                    className={`p-2.5 rounded-xl cursor-pointer border transition-all ${
+                      selectedPriceType === 'mayoreo'
+                        ? 'bg-amber-400/20 border-amber-400/50 text-amber-300 ring-1 ring-amber-400'
+                        : 'bg-slate-900 border-slate-800 text-slate-400'
+                    }`}
+                  >
+                    <div className="text-[10px] font-bold uppercase">P. Mayoreo</div>
+                    <div className="text-base font-extrabold text-amber-400 font-mono mt-0.5">
+                      ${mayoreoPrice.toLocaleString('es-MX')}
+                    </div>
+                  </div>
+
+                  <div
+                    onClick={() => setSelectedPriceType('publico')}
+                    className={`p-2.5 rounded-xl cursor-pointer border transition-all ${
+                      selectedPriceType === 'publico'
+                        ? 'bg-yellow-500/20 border-yellow-500/50 text-yellow-300 ring-1 ring-yellow-500'
+                        : 'bg-slate-900 border-slate-800 text-slate-400'
+                    }`}
+                  >
+                    <div className="text-[10px] font-bold uppercase">P. Público</div>
+                    <div className="text-base font-extrabold text-yellow-300 font-mono mt-0.5">
+                      ${publicoPrice.toLocaleString('es-MX')}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 

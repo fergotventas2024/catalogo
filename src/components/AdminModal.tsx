@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Product, ExcelUploadStats, Banner } from '../types';
 import { parseExcelFile, syncDatabaseWithExcel, generateSampleExcelFile } from '../services/excel';
+import { QRCodeSection } from './QRCodeSection';
 import {
   X,
   UploadCloud,
@@ -17,6 +18,7 @@ import {
   ArrowRight,
   Database,
   Image as ImageIcon,
+  QrCode,
 } from 'lucide-react';
 
 interface AdminModalProps {
@@ -54,7 +56,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   const [lastSyncStats, setLastSyncStats] = useState<ExcelUploadStats | null>(null);
 
   // Manual Product Creation/Edit state
-  const [activeTab, setActiveTab] = useState<'excel' | 'manage' | 'banners'>('excel');
+  const [activeTab, setActiveTab] = useState<'excel' | 'manage' | 'banners' | 'qrcodes'>('excel');
   const [editingProduct, setEditingProduct] = useState<Partial<Product> | null>(null);
 
   // Banner creation state
@@ -362,6 +364,18 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 >
                   <ImageIcon className="w-4 h-4 text-amber-400" />
                   <span>Banners Publicitarios ({banners.length})</span>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('qrcodes')}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 ${
+                    activeTab === 'qrcodes'
+                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <QrCode className="w-4 h-4 text-amber-400" />
+                  <span>Códigos QR</span>
                 </button>
               </div>
 
@@ -891,6 +905,9 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                   </div>
                 </div>
               )}
+
+              {/* QR CODES TAB */}
+              {activeTab === 'qrcodes' && <QRCodeSection />}
             </div>
           </div>
         )}
