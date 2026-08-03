@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Banner } from '../types';
-import { ChevronLeft, ChevronRight, ShoppingBag, ArrowRight, X } from 'lucide-react';
+import { ShoppingBag, ArrowRight, X } from 'lucide-react';
 import { FergotLogo } from './FergotLogo';
 
 interface BannerModalProps {
@@ -17,13 +17,13 @@ export const BannerModal: React.FC<BannerModalProps> = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [progress, setProgress] = useState(0);
 
-  // Auto-advance banner every 8 seconds (8000ms)
+  // Auto-advance banner every 9 seconds (9000ms)
   useEffect(() => {
     if (!isOpen || !banners || banners.length === 0) return;
 
     setProgress(0);
     const intervalMs = 100;
-    const totalMs = 8000;
+    const totalMs =9000;
     const step = (intervalMs / totalMs) * 100;
 
     const timer = setInterval(() => {
@@ -42,16 +42,6 @@ export const BannerModal: React.FC<BannerModalProps> = ({
   if (!isOpen || !banners || banners.length === 0) return null;
 
   const currentBanner = banners[currentIndex] || banners[0];
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? banners.length - 1 : prev - 1));
-    setProgress(0);
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % banners.length);
-    setProgress(0);
-  };
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 md:p-8 animate-in fade-in duration-300 select-none overflow-hidden">
@@ -100,29 +90,7 @@ export const BannerModal: React.FC<BannerModalProps> = ({
             </div>
           )}
 
-          {/* Left Arrow Button */}
-          {banners.length > 1 && (
-            <button
-              onClick={handlePrev}
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-2.5 sm:p-3 rounded-2xl bg-slate-950/70 border border-slate-700/80 text-white hover:bg-amber-500 hover:text-slate-950 transition-all duration-200 shadow-lg backdrop-blur-sm opacity-80 group-hover:opacity-100"
-              title="Anterior"
-            >
-              <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-            </button>
-          )}
-
-          {/* Right Arrow Button */}
-          {banners.length > 1 && (
-            <button
-              onClick={handleNext}
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-2.5 sm:p-3 rounded-2xl bg-slate-950/70 border border-slate-700/80 text-white hover:bg-amber-500 hover:text-slate-950 transition-all duration-200 shadow-lg backdrop-blur-sm opacity-80 group-hover:opacity-100"
-              title="Siguiente"
-            >
-              <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-            </button>
-          )}
-
-          {/* Progress Bar for 8s Timer */}
+          {/* Progress Bar for Automatic Timer */}
           <div className="absolute top-0 left-0 right-0 h-1.5 bg-slate-950/50">
             <div
               className="h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-100 ease-linear"
